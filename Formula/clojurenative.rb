@@ -1,4 +1,4 @@
-class Jank < Formula
+class ClojureNative < Formula
   desc "The native Clojure dialect hosted on LLVM with seamless C++ interop."
   homepage "https://jank-lang.org"
   url "https://cache.jank-lang.org/jank_0.1-1_aarch64.tar.gz"
@@ -18,12 +18,12 @@ class Jank < Formula
   end
 
   test do
-    jank = bin/"jank"
+    cljn = bin/"jank"
 
-    assert_predicate jank, :exist?, "jank must exist"
-    assert_predicate jank, :executable?, "jank must be executable"
+    assert_predicate cljn, :exist?, "jank must exist"
+    assert_predicate cljn, :executable?, "jank must be executable"
 
-    health_check = pipe_output("#{jank} check-health")
-    assert_match "jank can aot compile working binaries", health_check
+    health_check = pipe_output("#{cljn} check-health")
+    assert_match "ClojureNative can aot compile working binaries", health_check
   end
 end
